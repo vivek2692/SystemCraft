@@ -38,6 +38,17 @@ class ForbiddenError(AppError):
     code = "forbidden"
 
 
+class GraphInvalidError(AppError):
+    status_code = 422
+    code = "invalid_architecture"
+
+    def __init__(self, issues: list) -> None:
+        super().__init__(
+            "The architecture has errors and cannot be saved as a revision.",
+            details=[issue.model_dump() for issue in issues],
+        )
+
+
 def _body(request: Request, code: str, message: str, details: object = None) -> dict:
     return {
         "error": {

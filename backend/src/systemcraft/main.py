@@ -1,7 +1,15 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from systemcraft.api import auth, health, members, projects, workspaces
+from systemcraft.api import (
+    architectures,
+    auth,
+    catalog,
+    health,
+    members,
+    projects,
+    workspaces,
+)
 from systemcraft.config import get_settings
 from systemcraft.errors import register_error_handlers
 from systemcraft.logging import configure_logging
@@ -28,6 +36,9 @@ def create_app() -> FastAPI:
     app.include_router(workspaces.router, prefix="/api/v1")
     app.include_router(projects.router, prefix="/api/v1")
     app.include_router(members.router, prefix="/api/v1")
+    app.include_router(catalog.router, prefix="/api/v1")
+    app.include_router(architectures.router, prefix="/api/v1")
+    app.include_router(architectures.validate_router, prefix="/api/v1")
 
     return app
 
